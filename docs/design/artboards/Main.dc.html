@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BetterNotes – Library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.ib{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#E6E6E6}
+.nv{height:40px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:10px;font-size:15px;color:#E6E6E6}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; background: #141414; color: #F2F2F2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <!-- Tab strip -->
+  <div style="height: 40px; background: #050505; display: flex; align-items: stretch; flex: none">
+    <a href="Main.dc.html" aria-label="Library" style="width: 56px; display: flex; align-items: center; justify-content: center; background: #1B1B1B; color: #F2F2F2">
+      <svg class="i" viewBox="0 0 24 24" style="width: 18px; height: 18px" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>
+    </a>
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <div style="width: 260px; display: flex; align-items: center; padding: 0 6px 0 28px; border-right: 1px solid #1C1C1C; font-size: 14px; color: #D0D0D0">
+        <a href="Editor.dc.html" style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t}}</a>
+        <button aria-label="Close tab" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: #8A8A8A">
+          <svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex: 1; display: flex; min-height: 0">
+    <!-- Sidebar -->
+    <nav aria-label="Library" style="width: 220px; background: #1B1B1B; padding: 34px 12px 16px; display: flex; flex-direction: column; gap: 4px; flex: none">
+      <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.6px; padding: 0 12px 28px">BetterNotes</div>
+      <a href="Main.dc.html" class="nv" style="background: {{th.navAct}}; color: #FFFFFF; font-weight: 500">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Documents
+      </a>
+      <a href="Main.dc.html" class="nv">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>Favorites
+      </a>
+      <a href="Main.dc.html" class="nv">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent
+      </a>
+      <a href="NewNotebook.dc.html" class="nv">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>Templates
+      </a>
+      <div style="height: 1px; background: #2A2A2A; margin: 12px 8px"></div>
+      <a href="Main.dc.html" class="nv">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>Trash
+      </a>
+
+      <a href="SettingsBackup.dc.html" style="margin-top: auto; display: flex; gap: 10px; padding: 12px; border-radius: 10px; color: #A8A8A8; font-size: 12px; line-height: 17px">
+        <svg class="i" viewBox="0 0 24 24" style="width: 18px; height: 18px; margin-top: 1px" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 4 4 0 0 1 17.5 19z"/><path d="M9.5 13.5l2 2 3.5-4"/></svg>
+        <span><span style="display: block; color: #E6E6E6; font-size: 13px">Backed up today, 14:02</span>Google Drive and SD card<br>2.4 GB on this device</span>
+      </a>
+    </nav>
+
+    <!-- Main -->
+    <main style="flex: 1; min-width: 0; padding: 0 36px; display: flex; flex-direction: column">
+      <div style="height: 56px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-right: -12px">
+        <button class="ib" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+        <a href="SettingsAppearance.dc.html" class="ib" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid #262626">
+        <h1 style="margin: 0; flex: 1; font-size: 34px; font-weight: 700; letter-spacing: -0.8px">Documents</h1>
+        <div style="position: relative">
+          <button onClick="{{toggleNew}}" aria-haspopup="menu" aria-expanded="{{newOpen}}" style="height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 10px; border-radius: 17px; background: {{p}}; color: #FFFFFF; font-size: 14px; font-weight: 600">
+            <svg class="i" viewBox="0 0 24 24" style="width: 18px; height: 18px; stroke-width: 2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New
+            <svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <sc-if value="{{newOpen}}" hint-placeholder-val="{{ false }}">
+            <div role="menu" aria-label="New" style="position: absolute; right: 0; top: 40px; z-index: 5; width: 230px; padding: 6px; border-radius: 10px; background: #2A2A2A; box-shadow: 0 10px 26px rgba(0,0,0,0.5)">
+              <sc-for list="{{newItems}}" as="n" hint-placeholder-count="5">
+                <sc-if value="{{n.div}}" hint-placeholder-val="{{ false }}"><div style="height: 1px; background: #3A3A3A; margin: 4px 6px"></div></sc-if>
+                <a role="menuitem" href="{{n.href}}" style="height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 7px; font-size: 14px; color: #F2F2F2"><svg class="i" viewBox="0 0 24 24" style="width: 18px; height: 18px; color: #B5B5B5" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.l}}</a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <button style="height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; border-radius: 17px; background: #1F1F1F; border: 1px solid #2E2E2E; font-size: 14px; color: #E6E6E6">
+          Date<svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <button class="ib" aria-label="Select"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px 12px; padding-top: 30px">
+        <sc-for list="{{docs}}" as="d" hint-placeholder-count="18">
+          <a href="Editor.dc.html" style="display: flex; flex-direction: column; align-items: center; min-width: 0">
+            <div style="position: relative; width: 124px; height: 156px; border-radius: 3px 9px 9px 3px; background: {{d.bg}}; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.45)">
+              <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: rgba(0,0,0,0.2)"></div>
+              <div style="position: absolute; right: 12px; top: 0; bottom: 0; width: 5px; background: {{d.band}}"></div>
+              <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 3px; background: rgba(255,255,255,0.35)"></div>
+              <sc-if value="{{d.hasLabel}}" hint-placeholder-val="{{ false }}">
+                <div style="position: absolute; left: 18px; right: 24px; top: 40px; border-bottom: 1px solid {{d.labelLine}}; padding-bottom: 4px; text-align: center; font-size: 9px; color: {{d.labelColor}}">{{d.label}}</div>
+              </sc-if>
+              <svg viewBox="0 0 24 24" style="position: absolute; top: 8px; right: 22px; width: 15px; height: 15px; fill: {{d.starFill}}; stroke: {{d.starStroke}}; stroke-width: 1.6" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+            </div>
+            <div style="display: flex; align-items: center; gap: 4px; margin-top: 12px; max-width: 100%">
+              <span style="font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span>
+              <svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px; color: #A8A8A8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div style="display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11px; color: #9A9A9A">
+              <sc-if value="{{d.pending}}" hint-placeholder-val="{{ false }}"><span title="Not backed up yet" style="width: 6px; height: 6px; border-radius: 3px; background: {{a}}"></span></sc-if>{{d.date}}
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"primary":{"editor":"color","default":"#2E7D4F","options":["#2E7D4F","#1F6E5C","#3B6E3A","#2A5D8F"]},"accent":{"editor":"color","default":"#D9A93A","options":["#D9A93A","#E06C5A","#7FB3E8","#B9B9B9"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  mix(h1, h2, t) {
+    function rgb(h) { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    var a = rgb(h1), b = rgb(h2);
+    return '#' + a.map(function (v, i) { var x = Math.round(v + (b[i] - v) * t); return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+  }
+  theme(p) {
+    return { navAct: this.mix(p, '#1B1B1B', 0.3), bar: this.mix(p, '#000000', 0.5), tool: this.mix(p, '#000000', 0.3), sel: this.mix(p, '#FFFFFF', 0.78), selFg: this.mix(p, '#000000', 0.6), link: this.mix(p, '#FFFFFF', 0.4) };
+  }
+  constructor(props) { super(props); this.state = { newOpen: false }; }
+  renderVals() {
+    var p = this.props.primary ?? '#2E7D4F';
+    var a = this.props.accent ?? '#D9A93A';
+    function d(name, date, bg, band, extra) {
+      var o = { name: name, date: date, bg: bg, band: band, hasLabel: false, label: '', labelColor: '#E6E6E6', labelLine: 'rgba(255,255,255,0.4)', fav: false, pending: false };
+      for (var k in (extra || {})) o[k] = extra[k];
+      o.starFill = o.fav ? '#F2F2F2' : 'none';
+      o.starStroke = o.fav ? '#F2F2F2' : 'rgba(255,255,255,0.75)';
+      if (o.light) { o.starStroke = o.fav ? '#6B6B6B' : 'rgba(0,0,0,0.35)'; o.starFill = o.fav ? '#6B6B6B' : 'none'; }
+      return o;
+    }
+    var docs = [
+      d('Vocabeln', '17 Nov 2026, 5:39 PM', '#ECECEA', '#D0D0CC', { light: true, hasLabel: false }),
+      d('Physik', '17 Nov 2026, 3:40 PM', '#2C2E30', '#1A1B1C', { hasLabel: true, label: 'Physik', pending: true, fav: true }),
+      d('Ethik', '20 Nov 2026, 9:57 AM', '#8FC3B3', '#5E9C8A'),
+      d('Latein', '26 Nov 2026, 2:35 PM', '#E2C44A', '#F7F1D6'),
+      d('Random', '22 Nov 2026, 12:59 PM', '#F4F4F2', '#E2C44A', { light: true }),
+      d('Schulplaner', '26 Nov 2026, 2:08 PM', '#1F3A2C', '#2E7D4F', { hasLabel: true, label: 'MEIN SCHULPLANER', fav: true }),
+      d('Mathe Übungsheft', '14 Nov 2026, 4:45 PM', '#1C4E93', '#7FA9E8'),
+      d('Mathe Theorieheft', '17 Nov 2026, 5:37 PM', '#1C4E93', '#7FA9E8'),
+      d('Musik', '26 Nov 2026, 8:54 AM', '#EAD88E', '#F6F0D2', { light: true, hasLabel: true, label: ' ', labelLine: 'rgba(0,0,0,0.45)' }),
+      d('Deutsch', '19 Nov 2026, 8:06 AM', '#C96A62', '#E89A6E', { pending: true }),
+      d('Informatik', '23 Nov 2026, 2:29 PM', '#162348', '#4C78E6'),
+      d('Chemie', '24 Nov 2026, 9:56 AM', '#33373A', '#7CC24F'),
+      d('Englisch', '12 Nov 2026, 10:12 AM', '#7EA36F', '#A9CF8E'),
+      d('Geschichte', '9 Nov 2026, 11:20 AM', '#DCD3C2', '#C7BBA3', { light: true }),
+      d('Biologie', '5 Nov 2026, 1:15 PM', '#6E9E62', '#A9D48E'),
+      d('Kunst', '2 Nov 2026, 9:40 AM', '#B9A27A', '#8C7C5E'),
+      d('Erdkunde', '1 Nov 2026, 8:15 AM', '#4E7FA3', '#9CC3DE'),
+      d('Spanisch', '28 Oct 2026, 3:02 PM', '#D88C5A', '#F2C3A1')
+    ];
+    var self = this;
+    var newOpen = !!(this.state && this.state.newOpen);
+    var newItems = [
+      { l: 'Notebook', href: 'NewNotebook.dc.html', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5', div: false },
+      { l: 'Import PDF', href: 'ImportPDF.dc.html', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 12v6M9 15l3 3 3-3', div: false },
+      { l: 'Import image', href: 'ImportPDF.dc.html', icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM21 15l-5-5L5 21', div: false },
+      { l: 'Scan document', href: 'ImportPDF.dc.html', icon: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10', div: false },
+      { l: 'Folder', href: 'Main.dc.html', icon: 'M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z', div: true }
+    ];
+    return { p: p, a: a, th: this.theme(p), tabs: ['Latein', 'Deutsch', 'Schulplaner_2026-2027', 'Vocabeln'], docs: docs, newOpen: newOpen, newItems: newItems, toggleNew: function () { self.setState({ newOpen: !newOpen }); } };
+  }
+}
+</script>
+</body>
+</html>

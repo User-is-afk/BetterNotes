@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BetterNotes – Import PDF</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.lb{font-size:13px;color:#D0D0D0;margin-bottom:8px}
+.pill{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px 0 14px;border-radius:16px;background:#1A1A1A;border:1px solid #333;font-size:13px;color:#E6E6E6}
+.seg{display:flex;padding:2px;border-radius:8px;background:#1A1A1A;border:1px solid #333}
+.seg button{flex:1;height:28px;padding:0 10px;border-radius:6px;font-size:13px;white-space:nowrap}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;font-size:13px;color:#D0D0D0}
+.tg{width:36px;height:22px;border-radius:11px;position:relative;flex:none}
+.tg i{position:absolute;top:2px;width:18px;height:18px;border-radius:9px;background:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; background: #141414; color: #F2F2F2; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <!-- Library behind -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+    <div style="height: 40px; background: #050505"></div>
+    <div style="flex: 1; display: flex">
+      <div style="width: 220px; background: #1B1B1B; padding: 34px 24px"><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.6px; color: #9A9A9A">BetterNotes</div></div>
+      <div style="flex: 1; padding: 186px 36px 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 80px 12px; justify-items: center; align-content: start">
+        <sc-for list="{{bgCovers}}" as="c" hint-placeholder-count="12">
+          <div style="width: 124px; height: 156px; border-radius: 3px 9px 9px 3px; background: {{c}}"></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.55)"></div>
+
+  <!-- Dialog -->
+  <section role="dialog" aria-label="Import PDF" style="position: absolute; left: 210px; top: 44px; width: 860px; height: 712px; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.6)">
+    <div style="flex: 1; display: flex; min-height: 0">
+
+      <!-- Left: options -->
+      <div style="width: 290px; background: #1E1E1E; padding: 24px 22px 0; display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; background: #262626; border: 1px solid #2E2E2E">
+          <div style="width: 38px; height: 46px; border-radius: 4px; background: #3A3A3A; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: #E6E6E6">PDF</div>
+          <div style="min-width: 0">
+            <div style="font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Orwell_1984_Analyse.pdf</div>
+            <div style="font-size: 12px; color: #9A9A9A; margin-top: 3px">24 pages · 3.1 MB</div>
+          </div>
+        </div>
+
+        <div class="lb" style="margin-top: 22px">Import as</div>
+        <div class="seg">
+          <button onClick="{{pickNew}}" style="background: {{newBg}}; color: {{newFg}}">New notebook</button>
+          <button onClick="{{pickAdd}}" style="background: {{addBg}}; color: {{addFg}}">Add to notebook</button>
+        </div>
+
+        <sc-if value="{{isNew}}" hint-placeholder-val="{{ true }}">
+          <div>
+            <label>
+              <div class="lb" style="margin-top: 20px">Title</div>
+              <input value="Orwell 1984 Analyse" style="width: 100%; height: 40px; padding: 0 14px; border-radius: 10px; background: #2A2A2A; border: 1px solid #353535; outline: none; font-size: 15px; color: #F2F2F2">
+            </label>
+            <div class="lb" style="margin-top: 20px">Cover</div>
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="position: relative; width: 46px; height: 62px; border-radius: 2px 5px 5px 2px; background: #FFFFFF; overflow: hidden; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,0.4)">
+                <span style="position: absolute; left: 8px; right: 8px; top: 18px; height: 5px; background: #2B2B2B"></span>
+                <span style="position: absolute; left: 12px; right: 12px; top: 27px; height: 2px; background: #9A9A9A"></span>
+              </span>
+              <div style="flex: 1; font-size: 13px; color: #D0D0D0">First page of the PDF</div>
+              <button class="pill" style="height: 30px; padding: 0 12px">Change</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isAdd}}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div class="lb" style="margin-top: 20px">Notebook</div>
+            <button class="pill" style="width: 100%; height: 40px; border-radius: 10px; padding: 0 12px">
+              <span style="width: 18px; height: 24px; border-radius: 1px 3px 3px 1px; background: #1C4E93; flex: none"></span>
+              <span style="flex: 1; text-align: left; font-size: 14px">Deutsch</span>
+              <svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="lb" style="margin-top: 20px">Insert</div>
+            <div class="seg">
+              <sc-for list="{{whereOpts}}" as="o" hint-placeholder-count="3">
+                <button onClick="{{o.pick}}" style="background: {{o.bg}}; color: {{o.fg}}">{{o.l}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <div style="margin-top: 22px; border-top: 1px solid #2E2E2E; padding-top: 8px">
+          <sc-for list="{{switches}}" as="s" hint-placeholder-count="3">
+            <div class="sw">
+              <div><div>{{s.t}}</div><sc-if value="{{s.hasD}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11.5px; color: #8A8A8A; margin-top: 2px">{{s.d}}</div></sc-if></div>
+              <span class="tg" role="switch" aria-checked="true" aria-label="{{s.t}}" style="background: {{p}}"><i style="left: 16px"></i></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- Right: pages -->
+      <div style="flex: 1; min-width: 0; background: #262626; display: flex; flex-direction: column">
+        <div style="height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 24px; flex: none">
+          <div style="flex: 1">
+            <div style="font-size: 16px; font-weight: 600">Pages</div>
+            <div style="font-size: 12px; color: #9A9A9A; margin-top: 2px">{{selCount}} of 24 selected · tap a page to leave it out</div>
+          </div>
+          <div class="pill" style="height: 30px; color: #9A9A9A">{{rangeText}}</div>
+          <button onClick="{{selectAll}}" class="pill" style="height: 30px">Select all</button>
+        </div>
+        <div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 24px 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 15px; align-content: start">
+          <sc-for list="{{pages}}" as="pg" hint-placeholder-count="24">
+            <button onClick="{{pg.toggle}}" aria-pressed="{{pg.on}}" aria-label="Page {{pg.n}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+              <span style="position: relative; width: 74px; height: 104px; background: #FFFFFF; opacity: {{pg.op}}; outline: {{pg.ring}}; outline-offset: 2px; overflow: hidden">
+                <sc-if value="{{pg.title}}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; left: 12px; right: 12px; top: 34px; height: 7px; background: #2B2B2B"></span>
+                  <span style="position: absolute; left: 20px; right: 20px; top: 47px; height: 3px; background: #9A9A9A"></span>
+                </sc-if>
+                <sc-if value="{{pg.text}}" hint-placeholder-val="{{ true }}">
+                  <span style="position: absolute; left: 9px; width: {{pg.hw}}; top: 10px; height: 4px; background: #3A3A3A"></span>
+                  <span style="position: absolute; left: 9px; right: 9px; top: 20px; height: {{pg.lh}}; background-image: repeating-linear-gradient(to bottom, #C4C4C4 0 2px, transparent 2px 6px)"></span>
+                  <sc-if value="{{pg.fig}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 9px; right: 9px; bottom: 10px; height: 26px; background: #E3E3E3"></span></sc-if>
+                </sc-if>
+                <span style="position: absolute; right: 4px; top: 4px; width: 18px; height: 18px; border-radius: 9px; background: {{pg.chkBg}}; border: {{pg.chkBorder}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+                  <sc-if value="{{pg.on}}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" style="width: 11px; height: 11px; stroke-width: 3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if>
+                </span>
+              </span>
+              <span style="font-size: 11.5px; color: {{pg.numFg}}">{{pg.n}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 64px; flex: none; background: #262626; border-top: 1px solid #303030; display: flex; align-items: center; gap: 10px; padding: 0 22px">
+      <div style="flex: 1; font-size: 12px; color: #8A8A8A">Opens at once. Remaining pages and text recognition finish in the background.</div>
+      <a href="Main.dc.html" style="height: 34px; padding: 0 16px; border-radius: 17px; background: #1A1A1A; border: 1px solid #333; display: flex; align-items: center; font-size: 14px">Cancel</a>
+      <a href="Editor.dc.html" style="height: 34px; padding: 0 16px; border-radius: 17px; background: {{p}}; color: #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 600">{{cta}}</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"primary":{"editor":"color","default":"#2E7D4F","options":["#2E7D4F","#1F6E5C","#3B6E3A","#2A5D8F"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'new', where: 0, off: { 5: true, 12: true } }; }
+  renderVals() {
+    var self = this;
+    var p = this.props.primary ?? '#2E7D4F';
+    var st = this.state;
+    var isNew = st.mode === 'new';
+    var off = st.off || {};
+    var pages = [];
+    var sel = 0;
+    for (var n = 1; n <= 24; n++) {
+      (function (n) {
+        var on = !off[n];
+        if (on) sel++;
+        var lines = 40 + ((n * 37) % 5) * 9;
+        pages.push({
+          n: n, on: on,
+          title: n === 1, text: n !== 1, fig: n % 4 === 3,
+          hw: (24 + (n * 13) % 30) + 'px', lh: (n % 4 === 3 ? 46 : lines) + 'px',
+          op: on ? 1 : 0.35,
+          ring: on ? '2px solid ' + p : '1px solid #3A3A3A',
+          chkBg: on ? p : 'rgba(0,0,0,0.35)', chkBorder: on ? '0' : '1.5px solid #FFFFFF',
+          numFg: on ? '#D0D0D0' : '#6A6A6A',
+          toggle: function () { var o = Object.assign({}, self.state.off); if (o[n]) delete o[n]; else o[n] = true; self.setState({ off: o }); }
+        });
+      })(n);
+    }
+    var offList = Object.keys(off).map(Number).sort(function (a, b) { return a - b; });
+    var rangeText = offList.length === 0 ? '1–24' : (function () {
+      var parts = [], start = 1;
+      offList.forEach(function (x) { if (x > start) parts.push(start === x - 1 ? String(start) : start + '–' + (x - 1)); start = x + 1; });
+      if (start <= 24) parts.push(start === 24 ? '24' : start + '–24');
+      return parts.join(', ');
+    })();
+    var where = ['After page 4', 'At start', 'At end'];
+    return {
+      p: p, isNew: isNew, isAdd: !isNew,
+      newBg: isNew ? '#3A3A3A' : 'transparent', newFg: isNew ? '#FFFFFF' : '#B5B5B5',
+      addBg: isNew ? 'transparent' : '#3A3A3A', addFg: isNew ? '#B5B5B5' : '#FFFFFF',
+      pickNew: function () { self.setState({ mode: 'new' }); },
+      pickAdd: function () { self.setState({ mode: 'add' }); },
+      whereOpts: where.map(function (l, i) { return { l: l, bg: i === st.where ? '#3A3A3A' : 'transparent', fg: i === st.where ? '#FFFFFF' : '#B5B5B5', pick: function () { self.setState({ where: i }); } }; }),
+      switches: [
+        { t: 'Keep links and outline', d: '', hasD: false },
+        { t: 'Recognize text in scans', d: 'On the device, so pages can be searched', hasD: true },
+        { t: 'Include in backups', d: '', hasD: false }
+      ],
+      pages: pages, selCount: sel, rangeText: rangeText,
+      selectAll: function () { self.setState({ off: {} }); },
+      cta: (isNew ? 'Import ' : 'Add ') + sel + (sel === 1 ? ' page' : ' pages'),
+      bgCovers: ['#ECECEA', '#2C2E30', '#8FC3B3', '#E2C44A', '#F4F4F2', '#1F3A2C', '#1C4E93', '#1C4E93', '#EAD88E', '#C96A62', '#162348', '#33373A']
+    };
+  }
+}
+</script>
+</body>
+</html>

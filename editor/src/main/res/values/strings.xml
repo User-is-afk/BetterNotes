@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notebook_search">Search notebook</string>
+    <string name="notebook_search_close">Close search</string>
+    <string name="notebook_search_previous">Previous matching page</string>
+    <string name="notebook_search_next">Next matching page</string>
+    <string name="notebook_search_position">%1$d of %2$d</string>
+    <string name="notebook_search_page">Page %1$d</string>
+    <string name="notebook_search_empty">No results</string>
+    <plurals name="notebook_search_matches">
+        <item quantity="one">%1$d matching page</item>
+        <item quantity="other">%1$d matching pages</item>
+    </plurals>
+</resources>

@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Keeps the pinned actions in .github/workflows current. Gradle versions live in gradle/libs.versions.toml and
+  # change together with the build stack on purpose (see docs/decisions/0002), so they are not automated.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

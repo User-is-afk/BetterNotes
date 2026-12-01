@@ -1,0 +1,31 @@
+name: Feature or task proposal
+description: Suggest an improvement, or claim a task from docs/TASKS.md
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        To **claim** a task from `docs/TASKS.md`, put its ID (for example `M2-T14`) in the title and say you are taking it.
+        Read `AGENTS.md` first: speed, local-first and no telemetry are binding rules.
+  - type: input
+    id: task
+    attributes:
+      label: Task ID, if it is in docs/TASKS.md
+      placeholder: M2-T14
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want to change or add, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: How it fits the rules
+      description: Does it affect speed, the file format, a new library, or the network? Those need a decision file in docs/decisions/.
+  - type: checkboxes
+    id: doing
+    attributes:
+      label: Who will do it
+      options:
+        - label: I (or my agent) will work on this and open a pull request

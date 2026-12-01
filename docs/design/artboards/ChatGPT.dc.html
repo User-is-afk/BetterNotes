@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BetterNotes – ChatGPT panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.tb{width:38px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#F2F2F2}
+.sb{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#D0D0D0}
+.sep{width:1px;height:22px;background:rgba(255,255,255,0.18);margin:0 6px}
+.del{color:#B3261E;text-decoration:line-through}
+.ins{color:#14532D;text-decoration:underline;text-decoration-color:#2E7D4F;text-decoration-thickness:2px;text-underline-offset:2px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; background: #1E1E1E; color: #F2F2F2; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="height: 40px; background: {{th.bar}}; display: flex; align-items: flex-end; padding: 0 6px; flex: none">
+    <a href="Main.dc.html" aria-label="Library" style="width: 56px; height: 40px; display: flex; align-items: center; justify-content: center; color: #E6E6E6"><svg class="i" viewBox="0 0 24 24" style="width: 18px; height: 18px" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg></a>
+    <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+      <div style="width: 220px; height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 16px; border-radius: 9px 9px 0 0; background: {{tb.bg}}; font-size: 14px; color: {{tb.fg}}">
+        <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{tb.name}}</span>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></sc-if>
+        <span style="flex: 1"></span>
+        <button aria-label="Close tab" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6)"><svg class="i" viewBox="0 0 24 24" style="width: 13px; height: 13px" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="height: 46px; background: {{th.tool}}; display: flex; align-items: center; padding: 0 8px; flex: none">
+    <button class="tb" aria-label="Page thumbnails"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    <button class="tb" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+    <span style="flex: 1"></span>
+    <button class="tb" aria-label="Lasso"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 22a5 5 0 0 1-2-4"/><path d="M3.3 14A6.8 6.8 0 0 1 2 10c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8a12 12 0 0 1-5-1"/><circle cx="5" cy="16" r="2"/></svg></button>
+    <span class="sep"></span>
+    <button class="tb" aria-label="Pen" aria-pressed="true" style="background: {{th.sel}}; color: {{th.selFg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+    <button class="tb" aria-label="Eraser"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10"/><path d="M5.5 13.5l8-8a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8L12 19H8l-2.5-2.5a2 2 0 0 1 0-3z"/></svg></button>
+    <button class="tb" aria-label="Text"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M12 9v7"/></svg></button>
+    <button class="tb" aria-label="Image"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></button>
+    <button class="tb" aria-label="Shapes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="8" height="8" rx="1"/><circle cx="17" cy="17" r="4"/><path d="M7 3l4 7H3z"/></svg></button>
+    <span style="flex: 1"></span>
+    <a href="Browser.dc.html" class="tb" aria-label="Browser (Ctrl+B)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></a>
+    <a href="Editor.dc.html" class="tb" aria-label="Close ChatGPT (Ctrl+Alt+Right Shift)" aria-pressed="true" style="background: {{th.sel}}; color: {{th.selFg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></a>
+    <button class="tb" aria-label="Add page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6M9 15h6"/></svg></button>
+    <button class="tb" aria-label="More"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></button>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+    <div style="position: relative; flex: 1; min-width: 0; overflow: hidden">
+      <div style="position: absolute; left: 170px; top: 6px; width: 540px; height: 760px; background-color: #F8F7EE; background-image: repeating-linear-gradient(to bottom, transparent 0 19px, #DEDCCD 19px 20px); background-position: 0 6px; color: #1A1A1A; padding: 52px 10px 0">
+        <div style="text-align: center; font-size: 15px; line-height: 20px">George Orwell 1984</div>
+        <div style="font-size: 14px; line-height: 20px; margin-top: 20px">
+          <div>Wer: Winston Smith (<span class="del">mitglied</span> <span class="ins">Mitglied</span> herrschender Partei) (ist ungesund)</div>
+          <div>Wo: Victory Block</div>
+          <div>Wann: (1984) kalter Tag im April</div>
+          <div>Was: Diktatur Überwachung Szene aus dem <span class="del">alltagsleben</span> <span class="ins">Alltagsleben</span> <span class="del">eins</span> <span class="ins">eines</span> Bürgers in einem totalitären <span class="del">Staatat</span> <span class="ins">Staat</span></div>
+          <div>Warum: <span class="del">zwiel die Macht versagt hat</span></div>
+          <div style="padding-left: 58px"><span class="ins">Orwell warnt, wohin unkontrollierte Macht führt</span></div>
+        </div>
+      </div>
+      <div style="position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); height: 40px; display: flex; align-items: center; gap: 4px; padding: 0 4px 0 14px; border-radius: 12px; background: #2A2A2A; box-shadow: 0 8px 20px rgba(0,0,0,0.45); font-size: 13px; white-space: nowrap">
+        <span style="color: #D0D0D0; margin-right: 6px">5 suggested edits</span>
+        <button class="sb" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="sb" aria-label="Next"><svg class="i" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button style="height: 30px; padding: 0 12px; border-radius: 8px; color: #E6E6E6">Reject all</button>
+        <button style="height: 30px; padding: 0 12px; border-radius: 8px; background: {{p}}; color: #FFFFFF; font-weight: 600">Accept all</button>
+      </div>
+    </div>
+
+    <section aria-label="ChatGPT" style="width: 400px; flex: none; background: #232323; border-left: 1px solid #111; display: flex; flex-direction: column">
+      <div style="height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 16px; border-bottom: 1px solid #2E2E2E">
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 15px; font-weight: 600">ChatGPT</div>
+          <div style="font-size: 11px; color: #9A9A9A">Signed in with your ChatGPT account</div>
+        </div>
+        <button class="sb" aria-label="Chat history"><svg class="i" viewBox="0 0 24 24" style="width: 17px; height: 17px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+        <button class="sb" aria-label="New chat"><svg class="i" viewBox="0 0 24 24" style="width: 17px; height: 17px" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+        <a href="Editor.dc.html" class="sb" aria-label="Close panel"><svg class="i" viewBox="0 0 24 24" style="width: 17px; height: 17px" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></a>
+      </div>
+
+      <div style="padding: 10px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #2E2E2E">
+        <span style="font-size: 12px; color: #9A9A9A">Can read</span>
+        <div style="flex: 1; display: flex; padding: 2px; border-radius: 9px; background: #1A1A1A; border: 1px solid #333">
+          <button style="flex: 1; height: 26px; border-radius: 7px; font-size: 12px; color: #B5B5B5">Selection</button>
+          <button style="flex: 1; height: 26px; border-radius: 7px; font-size: 12px; background: #3A3A3A; color: #FFFFFF">This page</button>
+          <button style="flex: 1; height: 26px; border-radius: 7px; font-size: 12px; color: #B5B5B5">Notebook</button>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="align-self: flex-end; max-width: 290px; padding: 9px 12px; border-radius: 14px; background: #333333; font-size: 13px; line-height: 19px">Korrigiere die Rechtschreibung und formuliere den „Warum“-Punkt besser.</div>
+        <div style="font-size: 13px; line-height: 20px; color: #E0E0E0">Ich habe vier Rechtschreibfehler gefunden und einen klareren Satz für „Warum“ formuliert. Nichts ist geändert, bis du die Vorschläge übernimmst.</div>
+
+        <div style="border-radius: 10px; background: #1B1B1B; border: 1px solid #2E2E2E">
+          <div style="display: flex; align-items: center; padding: 10px 12px; font-size: 12px; color: #9A9A9A; border-bottom: 1px solid #2A2A2A"><span style="flex: 1">Proposed edits · page 4</span>5 of 5 selected</div>
+          <sc-for list="{{edits}}" as="e" hint-placeholder-count="5">
+            <label style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px; font-size: 13px; line-height: 18px">
+              <span style="width: 16px; height: 16px; margin-top: 1px; border-radius: 4px; background: #E6E6E6; color: #1B1B1B; display: flex; align-items: center; justify-content: center; flex: none"><svg class="i" viewBox="0 0 24 24" style="width: 12px; height: 12px; stroke-width: 3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span><span style="color: #8A8A8A; text-decoration: line-through">{{e.from}}</span> → <span style="color: #F2F2F2">{{e.to}}</span></span>
+            </label>
+          </sc-for>
+          <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #2A2A2A">
+            <button style="height: 30px; padding: 0 14px; border-radius: 15px; background: {{p}}; color: #FFFFFF; font-size: 13px; font-weight: 600">Apply</button>
+            <button style="height: 30px; padding: 0 14px; border-radius: 15px; background: #2E2E2E; font-size: 13px">Discard</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 10px 12px 12px">
+        <div style="display: flex; gap: 6px; margin-bottom: 8px; overflow: hidden">
+          <sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
+            <button style="height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid #383838; font-size: 12px; color: #C8C8C8; white-space: nowrap">{{q}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 6px; border-radius: 18px; background: #1A1A1A; border: 1px solid #353535; padding: 6px 6px 6px 14px">
+          <textarea aria-label="Message ChatGPT" placeholder="Ask about this page…" style="flex: 1; height: 24px; resize: none; background: none; border: 0; outline: none; font-size: 13px; line-height: 24px; color: #F2F2F2"></textarea>
+          <button class="sb" aria-label="Attach lasso selection" style="width: 26px; height: 26px"><svg class="i" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+          <button aria-label="Send" style="width: 26px; height: 26px; border-radius: 13px; background: #E6E6E6; color: #1A1A1A; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px; stroke-width: 2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+        <div style="font-size: 11px; color: #8A8A8A; margin-top: 8px; text-align: center">Sent to OpenAI only when you press send</div>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"primary":{"editor":"color","default":"#2E7D4F","options":["#2E7D4F","#1F6E5C","#3B6E3A","#2A5D8F"]},"accent":{"editor":"color","default":"#D9A93A","options":["#D9A93A","#E06C5A","#7FB3E8","#B9B9B9"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  mix(h1, h2, t) {
+    function rgb(h) { h = String(h).replace('#', ''); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    var a = rgb(h1), b = rgb(h2);
+    return '#' + a.map(function (v, i) { var x = Math.round(v + (b[i] - v) * t); return (x < 16 ? '0' : '') + x.toString(16); }).join('');
+  }
+  theme(p) {
+    return { bar: this.mix(p, '#000000', 0.5), tool: this.mix(p, '#000000', 0.3), sel: this.mix(p, '#FFFFFF', 0.78), selFg: this.mix(p, '#000000', 0.6) };
+  }
+  renderVals() {
+    var p = this.props.primary ?? '#2E7D4F';
+    var th = this.theme(p);
+    function tab(name, on) { return { name: name, on: !!on, bg: on ? th.tool : 'transparent', fg: on ? '#FFFFFF' : 'rgba(255,255,255,0.75)' }; }
+    return {
+      p: p, th: th,
+      tabs: [tab('Latein'), tab('Deutsch', true), tab('Schulplaner_2026-2027'), tab('Physik')],
+      edits: [
+        { from: 'mitglied', to: 'Mitglied' },
+        { from: 'alltagsleben', to: 'Alltagsleben' },
+        { from: 'eins', to: 'eines' },
+        { from: 'Staatat', to: 'Staat' },
+        { from: 'zwiel die Macht versagt hat', to: 'Orwell warnt, wohin unkontrollierte Macht führt' }
+      ],
+      quick: ['Summarize', 'Flashcards', 'Explain', 'Handwriting to text']
+    };
+  }
+}
+</script>
+</body>
+</html>

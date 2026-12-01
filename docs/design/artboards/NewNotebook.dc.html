@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BetterNotes – New notebook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.lb{font-size:13px;color:#D0D0D0;margin-bottom:8px}
+.pill{height:32px;display:flex;align-items:center;gap:8px;padding:0 12px 0 14px;border-radius:16px;background:#1A1A1A;border:1px solid #333;font-size:13px;color:#E6E6E6}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; background: #141414; color: #F2F2F2; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+
+  <!-- Library behind -->
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+    <div style="height: 40px; background: #050505"></div>
+    <div style="flex: 1; display: flex">
+      <div style="width: 220px; background: #1B1B1B; padding: 34px 24px"><div style="font-size: 28px; font-weight: 700; letter-spacing: -0.6px; color: #9A9A9A">BetterNotes</div></div>
+      <div style="flex: 1; padding: 186px 36px 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 80px 12px; justify-items: center; align-content: start">
+        <sc-for list="{{bgCovers}}" as="c" hint-placeholder-count="12">
+          <div style="width: 124px; height: 156px; border-radius: 3px 9px 9px 3px; background: {{c}}"></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.55)"></div>
+
+  <!-- Dialog -->
+  <section role="dialog" aria-label="New notebook" style="position: absolute; left: 210px; top: 44px; width: 860px; height: 712px; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 24px 60px rgba(0,0,0,0.6)">
+    <div style="flex: 1; display: flex; min-height: 0">
+      <div style="width: 264px; background: #1E1E1E; padding: 26px 22px 0; display: flex; flex-direction: column">
+        <label>
+          <div class="lb">Title</div>
+          <input placeholder="Untitled notebook" value="Englisch" style="width: 100%; height: 40px; padding: 0 14px; border-radius: 10px; background: #2A2A2A; border: 1px solid #353535; outline: none; font-size: 15px; color: #F2F2F2">
+        </label>
+
+        <div class="lb" style="margin-top: 26px">Cover</div>
+        <button style="height: 182px; border-radius: 10px; border: 2px solid {{p}}; background: #1A1A1A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+          <span style="position: relative; width: 110px; height: 140px; border-radius: 3px 8px 8px 3px; background: #3E7C55; overflow: hidden">
+            <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: rgba(0,0,0,0.2)"></span>
+            <span style="position: absolute; right: 12px; top: 0; bottom: 0; width: 5px; background: #8FC79F"></span>
+          </span>
+          <span style="font-size: 12px; color: #E6E6E6">Colored Green</span>
+        </button>
+
+        <div class="lb" style="margin-top: 22px">Paper</div>
+        <button style="height: 182px; border-radius: 10px; border: 1px solid #2E2E2E; background: #1A1A1A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+          <span style="width: 110px; height: 140px; background-color: #F8F7EE; background-image: repeating-linear-gradient(to bottom, transparent 0 8px, #E2E0D2 8px 9px); background-position: 0 14px"></span>
+          <span style="font-size: 12px; color: #E6E6E6">Ruled narrow</span>
+        </button>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 18px; font-size: 13px; color: #D0D0D0">
+          Include in backups
+          <span role="switch" aria-checked="true" aria-label="Include in backups" style="width: 36px; height: 22px; border-radius: 11px; background: {{p}}; position: relative"><span style="position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 9px; background: #FFFFFF"></span></span>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: 0; background: #262626; display: flex; flex-direction: column">
+        <div style="height: 64px; display: flex; align-items: center; justify-content: center; gap: 10px; flex: none">
+          <button class="pill"><svg class="i" viewBox="0 0 24 24" style="width: 16px; height: 16px" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>BetterNotes Standard<svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="pill">A4<svg class="i" viewBox="0 0 24 24" style="width: 14px; height: 14px" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div style="display: flex; border-radius: 16px; background: #1A1A1A; border: 1px solid #333; overflow: hidden">
+            <button aria-label="Portrait" style="width: 40px; height: 30px; background: #3A3A3A; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 14px; border: 1.5px solid #F2F2F2; border-radius: 2px"></span></button>
+            <button aria-label="Landscape" style="width: 40px; height: 30px; display: flex; align-items: center; justify-content: center"><span style="width: 14px; height: 10px; border: 1.5px solid #9A9A9A; border-radius: 2px"></span></button>
+          </div>
+        </div>
+
+        <div style="flex: 1; overflow: hidden; padding: 4px 26px 0">
+          <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+            <div style="margin-bottom: 22px">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; margin-bottom: 14px">
+                <svg viewBox="0 0 10 10" style="width: 8px; height: 8px; fill: #E6E6E6" aria-hidden="true"><path d="M0 2h10L5 8z"/></svg>{{g.name}}
+              </div>
+              <div style="display: flex; gap: 16px">
+                <sc-for list="{{g.items}}" as="c" hint-placeholder-count="6">
+                  <button style="width: 84px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+                    <span style="position: relative; width: 84px; height: 106px; border-radius: 3px 7px 7px 3px; background: {{c.bg}}; overflow: hidden; outline: {{c.outline}}; outline-offset: 3px">
+                      <span style="position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: rgba(0,0,0,0.18)"></span>
+                      <span style="position: absolute; right: 9px; top: 0; bottom: 0; width: 4px; background: {{c.band}}"></span>
+                      <span style="position: absolute; left: 14px; right: 18px; top: 28px; height: 1px; background: {{c.line}}"></span>
+                    </span>
+                    <span style="font-size: 12px; line-height: 15px; color: #D0D0D0; text-align: center">{{c.name}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="height: 64px; flex: none; background: #262626; border-top: 1px solid #303030; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 22px">
+      <a href="Main.dc.html" style="height: 34px; padding: 0 16px; border-radius: 17px; background: #1A1A1A; border: 1px solid #333; display: flex; align-items: center; font-size: 14px">Cancel</a>
+      <a href="Editor.dc.html" style="height: 34px; padding: 0 16px; border-radius: 17px; background: {{p}}; color: #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 600">Create notebook</a>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"primary":{"editor":"color","default":"#2E7D4F","options":["#2E7D4F","#1F6E5C","#3B6E3A","#2A5D8F"]},"accent":{"editor":"color","default":"#D9A93A","options":["#D9A93A","#E06C5A","#7FB3E8","#B9B9B9"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var p = this.props.primary ?? '#2E7D4F';
+    var a = this.props.accent ?? '#D9A93A';
+    function c(name, bg, band, line, sel) {
+      return { name: name, bg: bg, band: band, line: line || 'rgba(0,0,0,0)', outline: sel ? '2px solid ' + p : 'none' };
+    }
+    var groups = [
+      { name: 'Popular', items: [
+        c('No cover', '#262626', '#262626', 'rgba(0,0,0,0)'), c('Plain Black', '#33373A', '#1A1B1C', 'rgba(255,255,255,0.35)'),
+        c('Plain Sand', '#BCAE90', '#A3957A', 'rgba(0,0,0,0.25)'), c('Colored Green', '#3E7C55', '#8FC79F', null, true),
+        c('Colored Sky', '#A9CBEF', '#4C8FE0')
+      ]},
+      { name: 'Plain', items: [
+        c('Sand', '#BCAE90', '#E8E6E0', 'rgba(0,0,0,0.25)'), c('Sand Yellow', '#BCAE90', '#F2E36B', 'rgba(0,0,0,0.25)'),
+        c('Black', '#33373A', '#111111', 'rgba(255,255,255,0.35)'), c('Graphite', '#BCAE90', '#33373A', 'rgba(0,0,0,0.25)'),
+        c('Sand Blue', '#BCAE90', '#7FA9E8', 'rgba(0,0,0,0.25)'), c('Forest', '#1F3A2C', '#2E7D4F', 'rgba(255,255,255,0.3)')
+      ]},
+      { name: 'Colored', items: [
+        c('Navy', '#1C4E93', '#7FA9E8'), c('Green', '#3E7C55', '#8FC79F'), c('Grey', '#33373A', '#7CC24F'),
+        c('Rose', '#F6D3CD', '#E0665A'), c('Coral', '#C96A62', '#E89A6E'), c('Yellow', '#E2C44A', '#F7F1D6')
+      ]}
+    ];
+    return {
+      p: p, a: a, groups: groups,
+      bgCovers: ['#ECECEA', '#2C2E30', '#8FC3B3', '#E2C44A', '#F4F4F2', '#1F3A2C', '#1C4E93', '#1C4E93', '#EAD88E', '#C96A62', '#162348', '#33373A']
+    };
+  }
+}
+</script>
+</body>
+</html>

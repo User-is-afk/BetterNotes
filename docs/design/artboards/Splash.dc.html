@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BetterNotes – Start animation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes bnGlint{0%{background-position:100% 0}70%{background-position:0% 0}100%{background-position:0% 0}}
+@keyframes bnLoad{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion: reduce){.bn-glint{animation:none !important}.bn-load{animation-duration:3s !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; background: #000000; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; overflow: hidden">
+  <h1 class="bn-glint" style="margin: 10px 0; font-size: 104px; font-weight: 900; letter-spacing: 1px; line-height: 1; transform: scaleY(1.18); background-image: linear-gradient(100deg, #B8B8B8 0%, #B8B8B8 42%, #FFFFFF 50%, #B8B8B8 58%, #B8B8B8 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bnGlint {{dur}}s ease-in-out {{count}}">BETTERNOTES</h1>
+  <p class="bn-glint" style="margin: 0; font-size: 30px; font-weight: 700; letter-spacing: 2px; background-image: linear-gradient(100deg, #8A8A8A 0%, #8A8A8A 42%, #FFFFFF 50%, #8A8A8A 58%, #8A8A8A 100%); background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bnGlint {{dur}}s ease-in-out {{count}}">Better than good</p>
+  <sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
+    <div role="progressbar" aria-label="Loading your library" style="position: absolute; left: 50%; bottom: 140px; width: 180px; height: 3px; margin-left: -90px; border-radius: 2px; background: #1E1E1E; overflow: hidden">
+      <div class="bn-load" style="width: 40%; height: 100%; border-radius: 2px; background: #D0D0D0; animation: bnLoad 1.4s ease-in-out infinite"></div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"glintSeconds":{"editor":"range","default":1.8,"min":1,"max":4,"step":0.1,"unit":"s"},"stillLoading":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var loading = this.props.stillLoading ?? true;
+    return {
+      loading: loading,
+      dur: this.props.glintSeconds ?? 1.8,
+      count: loading ? 'infinite' : '1'
+    };
+  }
+}
+</script>
+</body>
+</html>

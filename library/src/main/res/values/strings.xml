@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_search_action">Search</string>
+    <string name="library_search_hint">Search notebooks</string>
+    <string name="library_search_clear">Clear search</string>
+    <string name="library_search_close">Close search</string>
+    <string name="library_search_empty">No results</string>
+    <string name="library_search_page">Page %1$d</string>
+</resources>

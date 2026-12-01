@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bn_background">#FF000000</color>
+    <color name="bn_primary">#FF2E7D4F</color>
+
+    <style name="Theme.BetterNotes" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bn_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.BetterNotes.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/bn_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.BetterNotes</item>
+    </style>
+</resources>

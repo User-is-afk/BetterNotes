@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App icon (owner's design, 2026-11-27): three text lines and a pen writing a stroke, bright green on black.
+    Paths are in the 1254 px coordinates of the original artwork; the group maps that square onto the 72 dp
+    visible part of the 108 dp adaptive icon grid, so every shape stays inside the 66 dp safe circle.
+    Also used as the monochrome icon and the splash screen icon.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.057416"
+        android:scaleY="0.057416"
+        android:translateX="18"
+        android:translateY="18">
+        <!-- Text lines -->
+        <path
+            android:fillColor="#3BF57E"
+            android:pathData="M259.5,376h508a37.5,37.5 0,0 1,0 75h-508a37.5,37.5 0,0 1,0 -75z" />
+        <path
+            android:fillColor="#3BF57E"
+            android:pathData="M259.5,562h383a37.5,37.5 0,0 1,0 75h-383a37.5,37.5 0,0 1,0 -75z" />
+        <path
+            android:fillColor="#3BF57E"
+            android:pathData="M255.5,746h217a33.5,33.5 0,0 1,0 67h-217a33.5,33.5 0,0 1,0 -67z" />
+        <!-- Pen cap and body; the gap between them is the black band of the original -->
+        <path
+            android:fillColor="#3BF57E"
+            android:pathData="M905,378L958,282A68,68 0,0 1,1078 345L1020,444Z" />
+        <path
+            android:fillColor="#3BF57E"
+            android:pathData="M888,405L1004,470L805,825Q797,838 785,848L708,916Q690,930 676,915Q672,909 673,900L688,790Q690,778 696,766Z" />
+        <!-- The written stroke, thick at its start and thin at the pen tip -->
+        <path
+            android:fillColor="#3BF57E"
+            android:pathData="M325,950C400,898 480,895 545,918C600,936 640,940 662,930Q672,927 670,938C640,966 600,972 540,955C480,935 410,935 352,978Q330,990 322,970Q318,958 325,950Z" />
+    </group>
+</vector>

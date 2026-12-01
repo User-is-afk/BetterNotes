@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not include personal data or private notebook contents.
+        Security problems: use the private route in SECURITY.md instead of this form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Tablet or phone model, Android 15
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+      description: The commit of `main` you built, or the version shown in the app.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Crash logs (`adb logcat`) or screenshots help. Remove anything private first.
